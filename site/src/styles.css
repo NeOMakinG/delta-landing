@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LONG — Red Line brand layer (paper-white instrument identity)
+   Static port of go-long.higgsfield.app. Palette + type are the
+   locked brand tokens (delta-ops memory: delta_design_red_line).
+   ============================================================ */
+:root {
+  --paper: #ffffff;
+  --fill: #f5f6f7;
+  --line: #e3e5e7;
+  --line2: #edeeef;
+  --ink: #08090b;
+  --dim: #565d63;
+  --faint: #9198a0;
+  --red: #e4102a;
+  --red-soft: rgba(228, 16, 42, 0.09);
+  --red-border: rgba(228, 16, 42, 0.18);
+  --reveal-bg: #08090b;
+  --reveal-ink: #f3fbfa;
+  --reveal-dim: #7f96a0;
+  --font-sans-long: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono-long: "Geist Mono Variable", ui-monospace, "SF Mono", monospace;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans-long);
+}
+
+.long-root {
+  font-family: var(--font-sans-long);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* every number on the page is tabular mono */
+.num {
+  font-family: var(--font-mono-long);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.mono-label {
+  font-family: var(--font-mono-long);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+/* faint technical dot grid on paper */
+.dotfield {
+  background-image: radial-gradient(rgba(8, 9, 11, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* headline build: fires on mount, never viewport-gated */
+@keyframes long-rise {
+  from {
+    transform: translateY(0.45em);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(0 0 -20% 0);
+  }
+}
+.rise {
+  animation: long-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-2 { animation-delay: 0.08s; }
+.rise-3 { animation-delay: 0.16s; }
+
+/* typing caret in the instrument chat */
+@keyframes long-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* single-frame instrument: the SCREEN content crossfades between chapter
+   states inside one fixed phone frame (founder direction — the frame never
+   moves and no second frame ever overlaps it). */
+@keyframes long-screen-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.screen-swap {
+  animation: long-screen-swap 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .rise-2, .rise-3, .screen-swap {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+  .long-root *,
+  .long-root *::before,
+  .long-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
